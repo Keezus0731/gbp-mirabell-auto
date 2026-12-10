@@ -1,0 +1,34 @@
+name: 認証チェック（読み取りのみ・投稿しない）
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-audit --no-fund
+      - name: GBPの認証と投稿一覧の読み取り
+        env:
+          GBP_CLIENT_ID: ${{ secrets.GBP_CLIENT_ID }}
+          GBP_CLIENT_SECRET: ${{ secrets.GBP_CLIENT_SECRET }}
+          GBP_REFRESH_TOKEN: ${{ secrets.GBP_REFRESH_TOKEN }}
+          IMAGE_BASE_URL: ${{ vars.IMAGE_BASE_URL }}
+        run: |
+          node --input-type=module -e "
+          import { OAuth2Client } from 'google-auth-library'; import fs from 'node:fs';
+          const v = JSON.parse(fs.readFileSync('venues.json','utf8')).venues[0];
+          const c = new OAuth2Client(process.env.GBP_CLIENT_ID, process.env.GBP_CLIENT_SECRET);
+          c.setCredentials({ refresh_token: process.env.GBP_REFRESH_TOKEN });
+          const { token } = await c.getAccessToken();
+          const r = await fetch('https://mybusiness.googleapis.com/v4/' + v.locationParent + '/localPosts?pageSize=1', { headers: { Authorization: 'Bearer ' + token } });
+          console.log('GBP読み取り HTTP', r.status);
+          const img = await fetch(process.env.IMAGE_BASE_URL + '/images/mirabell/hospitality/hospitality-01.jpg', { method: 'HEAD' });
+          console.log('画像URL HTTP', img.status);
+          if (r.status !== 200 || img.status !== 200) process.exit(1);
+          console.log('✅ 認証・読み取り・画像URLとも正常');
+          "
