@@ -214,5 +214,13 @@
     "type": "fair",
     "image": "venue/venue-03.jpg",
     "recycled": false
+  },
+  {
+    "id": "auto-20261224-line",
+    "postedAt": "2026-12-24T01:01:03.161Z",
+    "theme": "hospitality",
+    "type": "line",
+    "image": "hospitality/hospitality-01.jpg",
+    "recycled": false
   }
 ]
