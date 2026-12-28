@@ -222,5 +222,13 @@
     "type": "line",
     "image": "hospitality/hospitality-01.jpg",
     "recycled": false
+  },
+  {
+    "id": "auto-20261228-chapel-award",
+    "postedAt": "2026-12-28T01:01:07.141Z",
+    "theme": "chapel",
+    "type": "chapel",
+    "image": "chapel/chapel-03.jpg",
+    "recycled": false
   }
 ]
