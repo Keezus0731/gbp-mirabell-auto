@@ -230,5 +230,13 @@
     "type": "chapel",
     "image": "chapel/chapel-03.jpg",
     "recycled": false
+  },
+  {
+    "id": "auto-20261231-cuisine",
+    "postedAt": "2026-12-31T01:01:03.363Z",
+    "theme": "food",
+    "type": "fair",
+    "image": "food/food-02.jpg",
+    "recycled": false
   }
 ]
